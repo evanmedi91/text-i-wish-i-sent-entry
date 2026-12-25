@@ -9,13 +9,25 @@ assert "!" not in TEXT and "?" not in TEXT, "Text must be exactly one sentence"
 
 print(TEXT)
 
-Path("entry.txt").write_text(TEXT + "\n", encoding="utf-8")
-
-output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-if output_dir:
-    out_path = Path(output_dir)
-    out_path.mkdir(parents=True, exist_ok=True)
-    (out_path / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+# Write to the official grader output folder first: the working
+# directory (/) and repo (/bot) are read-only during grading, so a
+# relative "entry.txt" write there raises PermissionError (exit 1).
+# MAKEFUN_OUTPUT_DIR is the one folder the grader guarantees writable.
+output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/tmp")
+output_dir.mkdir(parents=True, exist_ok=True)
+out_file = output_dir / "entry.txt"
+out_file.write_text(TEXT + "\n", encoding="utf-8")
+try:
+    out_file.chmod(0o644)
+except OSError:
+    pass
+# Best-effort extra copies for local runs; never fail over these.
+for extra in (Path("entry.txt"), Path(__file__).resolve().parent / "entry.txt"):
+    try:
+        if extra.resolve() != out_file.resolve():
+            extra.write_text(TEXT + "\n", encoding="utf-8")
+    except OSError:
+        pass
 
 # That Tuesday — README revised for the make.fun repo_readme check.
 
