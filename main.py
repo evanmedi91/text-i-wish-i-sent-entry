@@ -16,3 +16,5 @@ if output_dir:
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     (out_path / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+
+# That Tuesday — README revised for the make.fun repo_readme check.
