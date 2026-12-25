@@ -18,3 +18,5 @@ if output_dir:
     (out_path / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
 
 # That Tuesday — README revised for the make.fun repo_readme check.
+
+# That Tuesday — rank and reward badges added to the README for this make.fun entry.
