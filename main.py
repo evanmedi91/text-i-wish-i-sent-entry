@@ -1,17 +1,18 @@
-"""That Tuesday -- writes the entry text to /output/entry.txt."""
 import os
+from pathlib import Path
 
-TEXT = 'I should have said yes to coffee that Tuesday, before we both got too proud to ask again.'
-LIMIT = 300
+TEXT = "Please stay for one more coffee — I don't want this Tuesday to be the last ordinary day we ever spend together."
 
+assert len(TEXT) < 160, f"Text must be under 160 characters, got {len(TEXT)}"
+assert TEXT.count(".") == 1 and TEXT.endswith("."), "Text must be exactly one sentence"
+assert "!" not in TEXT and "?" not in TEXT, "Text must be exactly one sentence"
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+print(TEXT)
 
+Path("entry.txt").write_text(TEXT + "\n", encoding="utf-8")
 
-if __name__ == "__main__":
-    main()
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+if output_dir:
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+    (out_path / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
